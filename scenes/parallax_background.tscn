@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbsfo55o04jgr"]
+
+[ext_resource type="Texture2D" uid="uid://lagl33y85886" path="res://assets/Blue_Nebula_04-1024x1024.png" id="1_m10ct"]
+[ext_resource type="Script" uid="uid://c6osspj7neudu" path="res://scenes/parallax_background.gd" id="1_r7lvs"]
+[ext_resource type="Script" uid="uid://b7uj1hwwdqvoc" path="res://scenes/parallax_layer.gd" id="1_yqcdc"]
+
+[node name="Parallax Background" type="Node2D"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+scroll_offset = Vector2(0, 1)
+script = ExtResource("1_r7lvs")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(0, 1024)
+script = ExtResource("1_yqcdc")
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(277, 503)
+texture = ExtResource("1_m10ct")

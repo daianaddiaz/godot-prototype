@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3 uid="uid://dq0pg0ledqfvn"]
+
+[ext_resource type="Script" uid="uid://b27oevrklpd0w" path="res://scenes/nave.gd" id="1_ksdb5"]
+[ext_resource type="Texture2D" uid="uid://mme7msv56r78" path="res://assets/nave_02-Sheet.png" id="1_osuy8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksdb5"]
+atlas = ExtResource("1_osuy8")
+region = Rect2(0, 0, 83, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8a51"]
+atlas = ExtResource("1_osuy8")
+region = Rect2(83, 0, 83, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63qxa"]
+atlas = ExtResource("1_osuy8")
+region = Rect2(166, 0, 83, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja7aa"]
+atlas = ExtResource("1_osuy8")
+region = Rect2(249, 0, 83, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsyrt"]
+atlas = ExtResource("1_osuy8")
+region = Rect2(332, 0, 83, 84)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l261o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ksdb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8a51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63qxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja7aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsyrt")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ksdb5"]
+radius = 21.6333
+
+[node name="Nave" type="CharacterBody2D"]
+position = Vector2(137, -80)
+script = ExtResource("1_ksdb5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-56, 48)
+sprite_frames = SubResource("SpriteFrames_l261o")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.310907
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-57, 45)
+shape = SubResource("CircleShape2D_ksdb5")
